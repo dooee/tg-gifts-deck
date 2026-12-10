@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;">
+    <!-- Gift Box Icon Only (No Text) -->
+
+    <!-- Gift Box Base (Secondary Color - Indigo Purple) -->
+    <path d="M42,27L42,39C42,40.656 40.656,42 39,42L9,42C7.344,42 6,40.656 6,39L6,27C6,25.344 7.344,24 9,24L39,24C40.656,24 42,25.344 42,27Z" style="fill:rgb(99,102,241);fill-opacity:0.25;"/>
+
+    <!-- Gift Box Ribbon Horizontal (Primary Color - Telegram Blue) -->
+    <rect x="6" y="30" width="36" height="3.75" style="fill:rgb(42,171,238);fill-opacity:0.5;"/>
+
+    <!-- Gift Box Ribbon Vertical (Primary Color - Telegram Blue) -->
+    <rect x="22.125" y="24" width="3.75" height="18" style="fill:rgb(42,171,238);fill-opacity:0.7;"/>
+
+    <!-- Ribbon Cross Center (Primary Color - Telegram Blue) -->
+    <circle cx="24" cy="31.8" r="2.25" style="fill:rgb(42,171,238);"/>
+
+    <!-- Gift Box Top (Secondary Color - Indigo Purple) -->
+    <path d="M45,19.5L45,24C45,24.828 44.328,25.5 43.5,25.5L4.5,25.5C3.672,25.5 3,24.828 3,24L3,19.5C3,18.672 3.672,18 4.5,18L43.5,18C44.328,18 45,18.672 45,19.5Z" style="fill:rgb(99,102,241);fill-opacity:0.3;"/>
+
+    <!-- Bow - Left Loop (Primary Color - Telegram Blue) -->
+    <path d="M19.5,15.75C18.5,11.75 16.5,9.25 13.5,8.25C10,7.75 7.5,9 6,12C5.5,14 5.75,16 6.75,18C7.75,19.5 9.75,20 12.75,19.5C15.25,19 17.5,18.25 19.5,17.25" style="fill:none;fill-rule:nonzero;stroke:rgb(42,171,238);stroke-width:3.3px;"/>
+
+    <!-- Bow - Right Loop (Primary Color - Telegram Blue) -->
+    <path d="M28.5,15.75C29.5,11.75 31.5,9.25 34.5,8.25C38,7.75 40.5,9 42,12C42.5,14 42.25,16 41.25,18C40.25,19.5 38.25,20 35.25,19.5C32.75,19 30.5,18.25 28.5,17.25" style="fill:none;fill-rule:nonzero;stroke:rgb(42,171,238);stroke-width:3.3px;"/>
+
+    <!-- Center Knot (Primary Color - Telegram Blue) -->
+    <circle cx="24" cy="15.75" r="4.2" style="fill:rgb(42,171,238);"/>
+</svg>
