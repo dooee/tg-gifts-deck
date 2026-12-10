@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Telegram 선물하기 · 슬라이드</title>
+<style>
+  body { margin: 0; background: oklch(14% 0.02 255); color: oklch(88% 0.01 255); font: 14px/1.5 "Pretendard", "Apple SD Gothic Neo", system-ui, sans-serif; word-break: keep-all; }
+  nav { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; padding: 10px 20px; background: oklch(16% 0.02 255); border-bottom: 1px solid oklch(28% 0.03 255); }
+  nav span { display: flex; align-items: center; gap: 6px; } nav span[hidden] { display: none; }
+  nav b { font-weight: 600; margin-right: 4px; color: oklch(70% 0.02 255); }
+  button, a.btn { font: inherit; color: inherit; background: oklch(25% 0.03 255); border: 0; border-radius: 8px; padding: 6px 13px; cursor: pointer; text-decoration: none; }
+  button[aria-pressed=true], a.save { background: oklch(74% 0.13 240); color: oklch(15% 0.02 255); font-weight: 600; }
+  a.save { flex: none; text-decoration: none; border-radius: 8px; padding: 6px 14px; }
+  main { max-width: 1600px; margin: 0 auto; padding: 24px; }
+  .hint { color: oklch(72% 0.02 255); margin: 0 0 18px; }
+  .slides { display: grid; gap: 28px; } figure { margin: 0; }
+  .slides img { width: 100%; display: block; border-radius: 10px; }
+  figcaption { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 8px; color: oklch(72% 0.02 255); font-size: 13px; }
+  figcaption b { color: oklch(92% 0.01 255); font-weight: 600; } figcaption i { font-style: normal; color: oklch(64% 0.02 255); }
+  h2 { font-size: 18px; font-weight: 600; color: oklch(95% 0.01 255); margin: 28px 0 16px; } h2:first-child { margin-top: 4px; }
+  .phones { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; } .phones img { width: 100%; display: block; }
+  .phones figcaption { flex-direction: column; gap: 6px; text-align: center; }
+  @media (max-width: 900px) { .phones { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<nav>
+  <span><b>보기</b><button data-k="view" data-v="slides">슬라이드</button><button data-k="view" data-v="phones">폰 화면만</button></span>
+  <span data-for="slides"><b>구성</b><button data-k="opt" data-v="0">14장 (기본)</button><button data-k="opt" data-v="1">15장 (매장에서 쓰는 선물 포함)</button></span>
+  <span data-for="slides"><b>PDF</b><a class="btn" id="pdf" href="#" download>PDF 받기</a></span>
+</nav>
+<main id="list"></main>
+<script>
+  // 이 폴더의 파일만 참조한다: page-01..14.png, optional-store-gift.png, phones/*.png, PDF 2종
+  var T = ['표지', '한 줄로', '이미 증명된 시장', '왜 Telegram인가', '국경을 넘는 마음의 크기', '왜 지금인가', '사용자에게는 이렇게 보여요', '이미 검증된 선물 경험', '무엇을 보내나', '다음 단계', '어디로 넓히는가', 'Telegram에게 좋은 점', '브랜드는 충분해요', '정리'];
+  var P = [['gift', '선물 보내기 (배송)', ['고르기', '보내기', '도착', '받기', '주소 입력']], ['store', '매장에서 쓰는 선물', ['알림', '도착', '열기', '사용']]];
+  var q = new URLSearchParams(location.search), st = { view: q.get('view') || 'slides', opt: q.get('opt') || '0' };
+  function fig(f, cap) { return '<figure><img src="' + f + '" alt=""><figcaption><span>' + cap + ' <i>' + f.replace('phones/', '') + '</i></span><a class="save" href="' + f + '" download>PNG 저장</a></figcaption></figure>'; }
+  function draw() {
+    var h = '';
+    if (st.view === 'phones') {
+      P.forEach(function (g) { h += '<h2>' + g[1] + '</h2><div class="phones">'; g[2].forEach(function (n, i) { h += fig('phones/phone-' + g[0] + '-' + (i + 1) + '.png', '<b>' + (i + 1) + '. ' + n + '</b>'); }); h += '</div>'; });
+    } else {
+      var items = T.map(function (t, i) { return ['page-' + ('0' + (i + 1)).slice(-2) + '.png', t]; });
+      if (st.opt === '1') items.splice(7, 0, ['optional-store-gift.png', '사용자에게는 이렇게 보여요 · 매장에서 쓰는 선물 (선택)']);
+      h = '<p class="hint">슬라이드 한 장이 PNG 한 장입니다 (3840×2160). 선택 슬라이드를 넣으면 그 뒤 쪽의 이미지에 찍힌 쪽 번호는 하나씩 어긋나며, PDF에서는 번호가 맞게 들어갑니다.</p><div class="slides">' + items.map(function (it, i) { return fig(it[0], '<b>' + (i + 1) + '쪽</b> · ' + it[1]); }).join('') + '</div>';
+    }
+    document.getElementById('list').innerHTML = h;
+    document.getElementById('pdf').href = st.opt === '1' ? 'Telegram-선물하기-15p.pdf' : 'Telegram-선물하기.pdf';
+    document.querySelectorAll('nav span[data-for]').forEach(function (s) { s.hidden = s.dataset.for !== st.view; });
+    document.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', st[b.dataset.k] === b.dataset.v); });
+    history.replaceState(null, '', '?' + new URLSearchParams(st).toString());
+  }
+  document.querySelectorAll('button').forEach(function (b) { b.onclick = function () { st[b.dataset.k] = b.dataset.v; draw(); }; });
+  draw();
+</script>
+</body>
+</html>
