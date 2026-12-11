@@ -1363,7 +1363,12 @@ html[lang=en] #s16 .ze b { font-size: 50px; } html[lang=en] #s16 .ze small { fon
   function fit() { var k = Math.min(stage.clientWidth / 1920, stage.clientHeight / 1080); deck.style.transform = 'translate(-50%, -50%) scale(' + k + ')'; }
   function go(d) { cur += d; sync(); }
   apply(); build();
-  if (q.get('print') === '1') { document.body.classList.add('print'); all.forEach(function (s) { if (list.indexOf(s) < 0) s.remove(); else s.classList.add('on'); }); return; }
+  if (q.get('print') === '1') { document.body.classList.add('print'); all.forEach(function (s) { if (list.indexOf(s) < 0) s.remove(); else s.classList.add('on'); });
+    // 인쇄용 보기가 열리면 글꼴과 그림이 준비된 뒤 인쇄 창을 띄운다 (대상에서 'PDF로 저장'을 고른다)
+    var go = function () { setTimeout(function () { window.print(); }, 400); };
+    var ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+    if (q.get('auto') !== '0') ready.then(function () { if (document.readyState === 'complete') go(); else window.addEventListener('load', go); });   // auto=0: 자동 인쇄 창 없이 보기만
+    return; }
   cur = (parseInt(location.hash.slice(1), 10) || 1) - 1; sync(); fit();
   window.addEventListener('resize', fit); window.addEventListener('orientationchange', fit);
   document.querySelectorAll('#bar [data-k]').forEach(function (b) { b.onclick = function () {
