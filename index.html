@@ -610,10 +610,16 @@ html[lang=ko] .p h1 { font-size: 58px; line-height: 1.25; letter-spacing: -.02em
 #s2 .gft rect { fill: var(--amber); stroke: var(--bg); stroke-width: 3; } #s2 .gft path { stroke: oklch(52% 0.13 62); stroke-width: 2.600; }
 #s2 .eq { padding: 28px 28px 30px; }
 #s2 .menu-mock { margin: 0; zoom: 1.24; }
-#s2 .eqcap { display: grid; grid-template-columns: auto 48px 1fr; align-items: start; margin-top: 24px; gap: 12px; }
+#s2 .eqcap { display: grid; grid-template-columns: auto 48px 1fr; align-items: start; margin-top: 24px; gap: 12px; padding-left: 22px; }
 #s2 .eqcap small { display: block; font-size: 22px; font-weight: 650; color: var(--ink-3); } #s2 .eqcap small, #s2 .eqcap b { white-space: nowrap; } #s2 .eqcap b { display: block; font-size: 29px; font-weight: 700; letter-spacing: -.015em; margin-top: 4px; line-height: 1.3; }
 #s2 .eqcap .new small { color: var(--amber-ink); } #s2 .plus { font-size: 40px; font-weight: 600; color: var(--primary); text-align: center; line-height: 1.9; }
-#s2 .mm-row .g-card.real { box-shadow: 0 0 0 2px var(--amber); }
+/* 메뉴 목업: 지금 있는 것(디지털 수집품)과 더할 것(실물 선물)을 좌우 두 묶음으로 대조한다. 아래 설명의 + 와 같은 자리에 + 를 둔다 */
+#s2 .vs { display: grid; grid-template-columns: 186px 30px 1fr; align-items: stretch; margin-top: 14px; }
+#s2 .grp { border-radius: 16px; padding: 8px 8px 10px; display: flex; flex-direction: column; } #s2 .grp.old { background: #e4e4ea; } #s2 .grp.add { background: #fff3d6; box-shadow: 0 0 0 1.600px var(--amber) inset; }
+#s2 .gh { text-align: center; font-size: 13px; font-weight: 600; color: #46464d; padding: 3px 0 9px; } #s2 .grp.add .gh { color: #000; } #s2 .gh em { font-style: normal; font-size: 10px; font-weight: 700; color: #fff; background: var(--blue-deep); border-radius: 6px; padding: 1.500px 5px; margin-left: 3px; vertical-align: 1px; }
+#s2 .vs .mm-row { gap: 8px; flex: 1; align-content: center; } #s2 .grp.old .mm-row { grid-template-columns: repeat(2, 1fr); } #s2 .grp.add .mm-row { grid-template-columns: repeat(3, 1fr); }
+#s2 .vsp { display: grid; place-items: center; font-size: 26px; font-weight: 700; color: var(--primary); }
+#s2 .dgc .art { aspect-ratio: 1; border-radius: 13px; display: grid; place-items: center; } #s2 .dgc .art.a1 { background: oklch(60% 0.17 275); } #s2 .dgc .art.a2 { background: oklch(68% 0.16 15); } #s2 .dgc .art svg { width: 56%; height: 56%; fill: #fff; } #s2 .gh em.nft { background: #55555d; } #s2 .dgc .nm { font-variant-numeric: tabular-nums; color: #2c2c33; }
 /* 03-proven-market.html */
 #s3 .body { display: grid; align-content: center; gap: 28px; margin-top: 30px; }
 #s3 .mks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
@@ -978,12 +984,12 @@ html[lang=en] #s16 .ze b { font-size: 50px; } html[lang=en] #s16 .ze small { fon
       <div class="use"><svg viewBox="0 0 270 116" aria-hidden="true"><path class="wire" d="M76 58L224 20M76 58h148M76 58l148 40"/><rect class="nd" x="6" y="24" width="68" height="68" rx="18"/><g transform="translate(9.500 21) scale(.7)" stroke-width="4"><path d="M14 46l6-20h46l6 20a7.300 7.300 0 0 1-14.500 0a7.300 7.300 0 0 1-14.500 0a7.300 7.300 0 0 1-14.500 0a7.300 7.300 0 0 1-14.500 0zM19 55v23h48V55M36 78V64h14v14"/></g><circle class="nd" cx="246" cy="18" r="17"/><circle cx="246" cy="13" r="4.500"/><path d="M238 27c0-5 3.500-7.500 8-7.500s8 2.500 8 7.500"/><circle class="nd" cx="246" cy="58" r="17"/><circle cx="246" cy="53" r="4.500"/><path d="M238 67c0-5 3.500-7.500 8-7.500s8 2.500 8 7.500"/><circle class="nd" cx="246" cy="98" r="17"/><circle cx="246" cy="93" r="4.500"/><path d="M238 107c0-5 3.500-7.500 8-7.500s8 2.500 8 7.500"/><g class="gft" transform="translate(126 57)"><rect x="-13" y="-4" width="26" height="17" rx="3"/><rect x="-15.500" y="-11" width="31" height="9" rx="3"/><path d="M0-11v24M0-11c-3.500-8-12-3.500-6 0M0-11c3.500-8 12-3.500 6 0"/></g></svg><div><h2>브랜드가 사용자에게</h2><p>화장품 브랜드가 채널 구독자에게, 신제품 샘플을 선물로</p></div></div>
     </div>
     <div class="eq card">
-      <div class="menu-mock"><div class="mm-title">선물 보내기</div><div class="tg-tabs"><span>모든 선물</span><span>수집품</span><span class="on">실물 선물 <em>NEW</em></span><span>내 선물</span></div>
-        <div class="mm-row"><div class="g-card is-ghost">
-            <div class="gph"><svg width="46" height="46" viewBox="0 0 24 24" fill="#c7c7cc"><path d="M12 2.5l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17.4l-5.9 3.3 1.3-6.6L2.5 9.5l6.6-.8z"/></svg>
-            </div>
-            <div class="nm">수집품</div><span class="pr st">★ 50</span>
-          </div><div class="g-card real"><img src="assets/c-hm.jpg" alt=""><div class="nm">H&amp;M</div><span class="pr">$30</span></div><div class="g-card real"><img src="assets/c-starbucks.jpg" alt=""><div class="nm">Starbucks</div><span class="pr">$10</span></div><div class="g-card real"><img src="assets/c-ikea.jpg" alt=""><div class="nm">IKEA</div><span class="pr">$50</span></div></div>
+      <div class="menu-mock"><div class="mm-title">선물 보내기</div>
+        <div class="vs">
+          <div class="grp old"><div class="gh">수집품 <em class="nft">NFT</em></div><div class="mm-row"><div class="g-card dgc"><div class="art a1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.900 6.200 6.600.800-4.900 4.600 1.300 6.600L12 17.400l-5.900 3.300 1.300-6.600L2.500 9.500l6.600-.800z"/></svg></div><div class="nm">#2,481</div><span class="pr st">★ 50</span></div><div class="g-card dgc"><div class="art a2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.200 4.500h9.600l4.200 5.300L12 20.500 3 9.800z"/></svg></div><div class="nm">#917</div><span class="pr st">★ 100</span></div></div></div>
+          <div class="vsp" aria-hidden="true">+</div>
+          <div class="grp add"><div class="gh">실물 선물 <em>NEW</em></div><div class="mm-row"><div class="g-card"><img src="assets/c-hm.jpg" alt=""><div class="nm">H&amp;M</div><span class="pr">$30</span></div><div class="g-card"><img src="assets/c-starbucks.jpg" alt=""><div class="nm">Starbucks</div><span class="pr">$10</span></div><div class="g-card"><img src="assets/c-ikea.jpg" alt=""><div class="nm">IKEA</div><span class="pr">$50</span></div></div></div>
+        </div>
       </div>
       <div class="eqcap"><div><small>지금의 Telegram Gifts</small><b>디지털 수집품</b></div><span class="plus" aria-hidden="true">+</span><div class="new"><small>더할 것</small><b>먹고, 바르고, 입고, 쓰는 진짜 선물</b></div></div>
     </div>
